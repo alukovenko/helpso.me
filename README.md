@@ -2,4 +2,4 @@ REQUIREMENTS
 ------------
 
 * hugo
-* ![](https://github.com/tanksuzuki/angels-ladder)
+* ![](git@github.com:alukovenko/angels-ladder.git)

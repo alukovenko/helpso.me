@@ -4,6 +4,7 @@ title = "helpsome place"
 theme = "angels-ladder"
 # copyright = "yes"
 editor = "vim"
+newContentEditor = "vim"
 
 [params]
   # subtitle = "no-nonsense solutions for real world"

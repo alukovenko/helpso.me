@@ -7,7 +7,7 @@ categories = [ "devops" ]
 
 +++
 
-Have you ever wondered why **Home/End** keys on your keypad all of a sudden works really strange if you hold **Shift**? _(Hint: if you press Shift+NumPad Home instead of selecting text you will type '1')_ 
+Have you ever wondered why **Home/End** keys on your keypad all of a sudden work really strange if you hold **Shift**? <!--more--> _(Hint: if you press Shift+NumPad Home instead of selecting text you will type '1')_ 
 
 There are numerous solutions available on the Net, and most of them do not work with Ubuntu LTS 14.04.
 
