@@ -1,6 +1,5 @@
 REQUIREMENTS
 ------------
 
-hugo
-
-> sudo apt-get install python3-pygments
+* hugo
+* ![](https://github.com/tanksuzuki/angels-ladder)
