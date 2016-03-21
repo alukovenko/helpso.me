@@ -1,0 +1,13 @@
+baseurl = "http://helpso.me/"
+languageCode = "en-us"
+title = "helpsome place"
+theme = "angels-ladder"
+copyright = "yes"
+editor = "vim"
+
+[params]
+  # subtitle = "no-nonsense solutions for real world"
+  author = "aluck"
+  description = "helpsome place"
+  showRSS = true
+  github = "https://github.com/alukovenko/"
