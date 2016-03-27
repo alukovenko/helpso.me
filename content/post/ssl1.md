@@ -30,7 +30,7 @@ This could take some minutes even on a modern CPU, so be patient. Let's change g
 sudo vim /etc/nginx/nginx.conf
 ```
 Find _http_ section and set:
-```
+```nginx
 ssl_dhparam /etc/pki/tls/private/dhparam.pem;
 # shared cache, 10 Mb (1 Mb can store about 4000 sessions)
 ssl_session_cache shared:SSL:10m;
@@ -40,7 +40,7 @@ ssl_session_timeout 60m;
 Important: if you have multiple servers configured on the same instance of nginx, SSL caching has to be turned on for all of them. The easiest way to reach this is changing global _http_ section. 
 
 Now let's change server configuration. Create a new _server_ section and add these lines:
-```
+```nginx
 server {
     listen 443;
     # naturally, you should change server_name to your real server name
@@ -64,7 +64,7 @@ server {
 *CAUTION*: If you enable [HSTS](https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security), there is no way back. Every browser that visited your page will remember that you do not want plain HTTP to be ever used for your server. That implies that you will *have* to have HTTPS on this domain, or your client wouldn't be able to use your website.
 
 If you want to use HSTS for all of your subdomains you can make it even more strict:
-```
+```nginx
     add_header Strict-Transport-Security "max-age=15768000;includeSubDomains";
 ```
 

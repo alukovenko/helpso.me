@@ -1,0 +1,27 @@
+{{ partial "header.html" . }}
+
+<section id="main">
+  <div>
+   <h1 id="title">{{ .Title }}</h1>
+   {{ with .Site.Params.googleSearch }}
+       <span>However, we can search for you:</span>
+       <gcse:search></gcse:search>
+   {{ end }}
+  </div>
+</section>
+
+{{ with .Site.Params.googleSearch }}<script>
+  (function() {
+    var cx = '{{ . }}';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = (document.location.protocol == 'https:' ? 'https:' : 'http:') +
+        '//cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+</script>{{ end }}
+
+{{ partial "footer.html" . }}
+
