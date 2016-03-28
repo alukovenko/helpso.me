@@ -12,7 +12,7 @@ build: $(FILES)
 
 publish:
 	# TODO: create several copies, change symlink
-	rsync -rP --delete --remove-source-files -e "ssh -c arcfour" ./public/ aluck@curly:helpsome/
+	rsync -rP --delete --remove-source-files ./public/ aluck@curly:helpsome/
 
 server:
 	$(HUGO) server
