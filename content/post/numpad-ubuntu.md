@@ -2,8 +2,8 @@
 date = "2016-03-21T21:40:22+01:00"
 draft = false
 title = "selecting text using shift + numpad keys on Ubuntu"
-tags = [ "Ubuntu 14.04", "bash", "tweaks" ]
-categories = [ "devops" ]
+tags = [ "Ubuntu 14.04", "bash", "fix", "workaround" ]
+categories = [ "ubuntu", "fix" ]
 
 +++
 
