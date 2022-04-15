@@ -12,7 +12,7 @@ build: $(FILES)
 
 publish:
 	# TODO: create several copies, change symlink
-	rsync -rP --delete --remove-source-files ./public/ aluck@curly:helpsome/
+	rsync -rP --delete --remove-source-files ./public/ root@shadow.helpso.me:/var/www/helpsome/
 
 server:
 	$(HUGO) server
