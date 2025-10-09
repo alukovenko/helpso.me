@@ -13,7 +13,6 @@ paginate = 10
   description = "helpsome place"
   showsRSS = true
   github = "https://github.com/alukovenko/"
-  analytics = "UA-75414114-1"
   # googleSearch = "017194230417924358834:wjizqzrth4s"
   favicon16x16 = "/favicon-16x16.png"
   favicon32x32 = "/favicon-32x32.png"
