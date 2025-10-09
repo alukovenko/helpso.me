@@ -39,11 +39,16 @@ If you want to use it for sewing, start by resetting to avoid keystone correctio
 
 ### Disable Pen Toolbars
 
-For disabling pen toolbars:
+Color toolbar:
 
 - "Menu" → "Extended" → "Easy Interactive Function"
 - Navigate to "General Section" item "Pen Mode" and set it to "PC Interactive"
 - This will permanently remove any extra interactive toolbars in "HDMI Input" mode
+
+Small button (mouse/pen) in the bottom right corner:
+
+- "Menu" → "Extended" → "Display"
+- Set "Pen Toolbar Tab" to "Hide for Set Time"
 
 ### Set Projection Direction
 
