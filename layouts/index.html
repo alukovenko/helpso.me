@@ -1,0 +1,29 @@
+{{ partial "header.html" . }}
+
+
+<!-- Main Section Layout
+–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+<main id="index" role="main">
+  <div class="article-header light-gray"><h1>Recent Articles</h1></div>
+  {{ $pages := where .Site.RegularPages "Section" "post" }}
+  {{ range first 10 $pages }}
+  <div class="summary">
+    <h2><a href="{{ .Permalink }}">{{ .Title }} {{ if .Draft }}:: DRAFT{{end}}</a></h2>
+    <i>{{ .Summary }}</i>
+    {{ if .Truncated }}
+    <div class="read-more">
+        <i><a href="{{ .Permalink }}">read more</a></i>
+    </div>
+    {{ end }}
+    <div class="meta">
+      {{ .Date.Format "Jan 2, 2006" }} &nbsp;
+      {{ range .Params.tags }}
+        #<a href="/tags/{{ . | urlize }}">{{ . }}</a>&nbsp;
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</main>
+
+
+{{ partial "footer.html" . }}

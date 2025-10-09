@@ -5,7 +5,7 @@ theme = "angels-ladder"
 # copyright = "yes"
 editor = "vim"
 newContentEditor = "vim"
-disqusShortname = "helpsome"
+paginate = 10
 
 [params]
   # subtitle = "no-nonsense solutions for real world"
