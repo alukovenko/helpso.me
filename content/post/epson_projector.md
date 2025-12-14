@@ -37,6 +37,12 @@ If you want to use it for sewing, start by resetting to avoid keystone correctio
 
 - Go to the last item in "Menu" and select "Reset all"
 
+### Switch to HDMI Input
+
+- Press "Source Search" for the projector to auto-select HDMI input
+
+WARNING: this step is not optional, disabling pen toolbars is not possible in the default (whiteboard) mode.
+
 ### Disable Pen Toolbars
 
 Color toolbar:
