@@ -1,12 +1,12 @@
 +++
 draft = false
 date = "2026-04-04T12:00:00+00:00"
-tags = [ "diy", "sourdough", "baking", "calculator" ]
+tags = [ "diy", "sourdough", "baking", "calculator", "food" ]
 categories = [ "diy" ]
 title = "Sourdough Bread Calculator"
 +++
 
-A simple calculator to estimate how much flour, water, salt, and sugar you need for your sourdough bread, based on your levain amount, flour protein content, and desired total dough weight.<!--more-->
+A simple calculator to estimate how much flour, water, salt, and sugar you need for your sourdough bread, based on your levain amount, flour protein content, and desired total dough weight. It also estimates baking time for a dutch oven in convection mode.<!--more-->
 
 The hydration is dynamically adjusted based on flour protein using a logistic curve: lower-protein flour approaches 65% hydration while strong flour approaches 75%, with a smooth transition centered at 11.5% protein.
 
@@ -33,8 +33,8 @@ The hydration is dynamically adjusted based on flour protein using a logistic cu
 
   <div style="margin-bottom: 1.2em;">
     <label><strong>Salt:</strong>
-      <input type="number" id="salt-num" value="2.0" min="0" max="4" step="0.1" style="width: 60px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="syncFromNum('salt-pct','salt-num',10);calculate()"> %</label><br>
-    <input type="range" id="salt-pct" value="20" min="0" max="40" step="1" style="width: 100%;" oninput="syncFromSlider('salt-pct','salt-num',0.1);calculate()">
+      <input type="number" id="salt-num" value="2.2" min="0" max="4" step="0.1" style="width: 60px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="syncFromNum('salt-pct','salt-num',10);calculate()"> %</label><br>
+    <input type="range" id="salt-pct" value="22" min="0" max="40" step="1" style="width: 100%;" oninput="syncFromSlider('salt-pct','salt-num',0.1);calculate()">
   </div>
 
   <div style="margin-bottom: 1.2em;">
@@ -64,6 +64,21 @@ The hydration is dynamically adjusted based on flour protein using a logistic cu
       <tr>
         <td style="padding: 6px;"><strong>Total Flour</strong></td>
         <td id="out-totalflour" style="text-align: right; padding: 6px;"></td>
+      </tr>
+      <tr style="border-top: 2px solid #333;">
+        <td style="padding: 6px;" colspan="2"><strong>Baking</strong> <small style="color:#666;">(dutch oven, preheat to 230°C)</small></td>
+      </tr>
+      <tr>
+        <td style="padding: 6px;"><strong>Lid on</strong> <small style="color:#666;">at 210°C</small></td>
+        <td id="out-lid-on" style="text-align: right; padding: 6px;"></td>
+      </tr>
+      <tr>
+        <td style="padding: 6px;"><strong>Lid off</strong> <small style="color:#666;">at 190°C</small></td>
+        <td id="out-lid-off" style="text-align: right; padding: 6px;"></td>
+      </tr>
+      <tr>
+        <td style="padding: 6px;"><strong>Total bake time</strong></td>
+        <td id="out-bake-total" style="text-align: right; padding: 6px;"></td>
       </tr>
     </tfoot>
   </table>
@@ -105,6 +120,13 @@ function calculate() {
   document.getElementById('out-sugar').textContent   = sugar.toFixed(1) + ' g';
   document.getElementById('out-hydration').textContent = (H * 100).toFixed(1) + ' %';
   document.getElementById('out-totalflour').textContent = Ftotal.toFixed(1) + ' g';
+
+  // Baking time estimates (dutch oven, convection)
+  var lidOn  = 30 * Math.pow(tw / 1400, 2/3);
+  var lidOff = 25 * Math.pow(tw / 1400, 1/3);
+  document.getElementById('out-lid-on').textContent    = Math.round(lidOn) + ' min';
+  document.getElementById('out-lid-off').textContent   = Math.round(lidOff) + ' min';
+  document.getElementById('out-bake-total').textContent = Math.round(lidOn + lidOff) + ' min';
 }
 
 calculate();
