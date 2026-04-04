@@ -19,3 +19,8 @@ newContentEditor = "vim"
   favicon16x16 = "/favicon-16x16.png"
   favicon32x32 = "/favicon-32x32.png"
   favicon96x96 = "/favicon-96x96.png"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
