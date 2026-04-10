@@ -12,36 +12,35 @@ The hydration is dynamically adjusted based on flour protein using a logistic cu
 
 <div id="sourdough-calc" style="max-width: 520px; margin: 1.5em 0; font-family: inherit;">
 
-  <div style="margin-bottom: 1.2em;">
-    <label><strong>Target Total Weight:</strong>
-      <input type="number" id="tw-num" value="1400" min="300" max="2500" step="10" style="width: 80px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="syncFromNum('tw','tw-num',1);calculate()"> g</label><br>
-    <input type="range" id="tw" value="1400" min="300" max="2500" step="10" style="width: 100%;" oninput="syncFromSlider('tw','tw-num',1);calculate()">
-  </div>
+  <table style="border-collapse: collapse; margin-bottom: 1.2em; border: none;">
+    <tr>
+      <td style="padding: 4px 8px 4px 0; border: none;"><strong>Target Total Weight</strong></td>
+      <td style="padding: 4px; border: none;"><input type="number" id="tw-num" value="1400" min="300" max="2500" step="10" style="width: 80px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="calculate()"></td>
+      <td style="padding: 4px; border: none;">g</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px 8px 4px 0; border: none;"><strong>Levain</strong> <small style="color:#666;">(100% hydration)</small></td>
+      <td style="padding: 4px; border: none;"><input type="number" id="levain-num" value="200" min="10" max="500" step="5" style="width: 80px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="calculate()"></td>
+      <td style="padding: 4px; border: none;">g</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px 8px 4px 0; border: none;"><strong>Flour Protein</strong></td>
+      <td style="padding: 4px; border: none;"><input type="number" id="protein-num" value="11.7" min="8.5" max="15" step="0.1" style="width: 80px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="calculate()"></td>
+      <td style="padding: 4px; border: none;">%</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px 8px 4px 0; border: none;"><strong>Salt</strong></td>
+      <td style="padding: 4px; border: none;"><input type="number" id="salt-num" value="2.2" min="0" max="4" step="0.1" style="width: 80px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="calculate()"></td>
+      <td style="padding: 4px; border: none;">%</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px 8px 4px 0; border: none;"><strong>Sugar</strong></td>
+      <td style="padding: 4px; border: none;"><input type="number" id="sugar-num" value="1.4" min="0" max="5" step="0.1" style="width: 80px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="calculate()"></td>
+      <td style="padding: 4px; border: none;">%</td>
+    </tr>
+  </table>
 
-  <div style="margin-bottom: 1.2em;">
-    <label><strong>Levain:</strong>
-      <input type="number" id="levain-num" value="200" min="10" max="500" step="5" style="width: 80px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="syncFromNum('levain','levain-num',1);calculate()"> g</label>
-    <small style="color:#666;"> (100% hydration starter)</small><br>
-    <input type="range" id="levain" value="200" min="10" max="500" step="5" style="width: 100%;" oninput="syncFromSlider('levain','levain-num',1);calculate()">
-  </div>
-
-  <div style="margin-bottom: 1.2em;">
-    <label><strong>Flour Protein:</strong>
-      <input type="number" id="protein-num" value="11.7" min="8.5" max="15" step="0.1" style="width: 70px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="syncFromNum('protein','protein-num',10);calculate()"> %</label><br>
-    <input type="range" id="protein" value="117" min="85" max="150" step="1" style="width: 100%;" oninput="syncFromSlider('protein','protein-num',0.1);calculate()">
-  </div>
-
-  <div style="margin-bottom: 1.2em;">
-    <label><strong>Salt:</strong>
-      <input type="number" id="salt-num" value="2.2" min="0" max="4" step="0.1" style="width: 60px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="syncFromNum('salt-pct','salt-num',10);calculate()"> %</label><br>
-    <input type="range" id="salt-pct" value="22" min="0" max="40" step="1" style="width: 100%;" oninput="syncFromSlider('salt-pct','salt-num',0.1);calculate()">
-  </div>
-
-  <div style="margin-bottom: 1.2em;">
-    <label><strong>Sugar:</strong>
-      <input type="number" id="sugar-num" value="1.4" min="0" max="5" step="0.1" style="width: 60px; padding: 2px 4px; font-size: 1em; text-align: right;" oninput="syncFromNum('sugar-pct','sugar-num',10);calculate()"> %</label><br>
-    <input type="range" id="sugar-pct" value="14" min="0" max="50" step="1" style="width: 100%;" oninput="syncFromSlider('sugar-pct','sugar-num',0.1);calculate()">
-  </div>
+<button onclick="resetDefaults()" style="padding: 6px 16px; font-size: 0.9em; cursor: pointer; margin-bottom: 1.2em; border: 1px solid #999; border-radius: 4px; background: #f0f0f0; color: #333;">Reset defaults</button>
 
   <table id="results" style="border-collapse: collapse; width: 100%;">
     <thead>
@@ -53,21 +52,30 @@ The hydration is dynamically adjusted based on flour protein using a logistic cu
     <tbody>
       <tr><td style="padding: 6px;">Added Flour</td><td id="out-flour" style="text-align: right; padding: 6px;"></td></tr>
       <tr><td style="padding: 6px;">Added Water</td><td id="out-water" style="text-align: right; padding: 6px;"></td></tr>
+      <tr><td style="padding: 6px;">Levain</td><td id="out-levain" style="text-align: right; padding: 6px;"></td></tr>
       <tr><td style="padding: 6px;">Salt</td><td id="out-salt" style="text-align: right; padding: 6px;"></td></tr>
       <tr><td style="padding: 6px;">Sugar</td><td id="out-sugar" style="text-align: right; padding: 6px;"></td></tr>
     </tbody>
     <tfoot>
-      <tr style="border-top: 2px solid #333;">
+      <tr>
         <td style="padding: 6px;"><strong>Hydration</strong></td>
         <td id="out-hydration" style="text-align: right; padding: 6px;"></td>
       </tr>
       <tr>
-        <td style="padding: 6px;"><strong>Total Flour</strong></td>
-        <td id="out-totalflour" style="text-align: right; padding: 6px;"></td>
+        <td style="padding: 6px;"><strong>Total Weight</strong></td>
+        <td id="out-totalweight" style="text-align: right; padding: 6px;"></td>
       </tr>
-      <tr style="border-top: 2px solid #333;">
-        <td style="padding: 6px;" colspan="2"><strong>Baking</strong> <small style="color:#666;">(dutch oven, preheat to 230°C)</small></td>
+    </tfoot>
+  </table>
+
+  <table style="border-collapse: collapse; width: 100%; margin-top: 1em;">
+    <thead>
+      <tr style="border-bottom: 2px solid #333;">
+        <th style="text-align: left; padding: 6px;">Baking <small style="color:#666; font-weight: normal;">(dutch oven, preheat to 230°C)</small></th>
+        <th style="text-align: right; padding: 6px;"></th>
       </tr>
+    </thead>
+    <tbody>
       <tr>
         <td style="padding: 6px;"><strong>Lid on</strong> <small style="color:#666;">at 210°C</small></td>
         <td id="out-lid-on" style="text-align: right; padding: 6px;"></td>
@@ -80,23 +88,42 @@ The hydration is dynamically adjusted based on flour protein using a logistic cu
         <td style="padding: 6px;"><strong>Total bake time</strong></td>
         <td id="out-bake-total" style="text-align: right; padding: 6px;"></td>
       </tr>
-    </tfoot>
+    </tbody>
   </table>
 </div>
 
 <script>
-function syncFromSlider(sliderId, numId, factor) {
-  document.getElementById(numId).value = (parseFloat(document.getElementById(sliderId).value) * factor).toFixed(factor < 1 ? 1 : 0);
+function resetDefaults() {
+  document.getElementById('tw-num').value = 1400;
+  document.getElementById('levain-num').value = 200;
+  document.getElementById('protein-num').value = 11.7;
+  document.getElementById('salt-num').value = 2.2;
+  document.getElementById('sugar-num').value = 1.4;
+  calculate();
 }
-function syncFromNum(sliderId, numId, factor) {
-  document.getElementById(sliderId).value = parseFloat(document.getElementById(numId).value) * factor;
+function validate(el, ok) {
+  el.style.borderColor = ok ? '' : '#d32f2f';
+  el.style.backgroundColor = ok ? '' : '#fff0f0';
 }
 function calculate() {
-  var tw = parseFloat(document.getElementById('tw').value);
-  var L  = parseFloat(document.getElementById('levain').value);
-  var P  = parseFloat(document.getElementById('protein').value) / 10;
-  var saltPct = parseFloat(document.getElementById('salt-pct').value) / 1000;
-  var sugarPct = parseFloat(document.getElementById('sugar-pct').value) / 1000;
+  var twEl = document.getElementById('tw-num');
+  var lEl  = document.getElementById('levain-num');
+  var pEl  = document.getElementById('protein-num');
+  var sEl  = document.getElementById('salt-num');
+  var gEl  = document.getElementById('sugar-num');
+
+  var tw = parseFloat(twEl.value) || 0;
+  var L  = parseFloat(lEl.value) || 0;
+  var P  = parseFloat(pEl.value) || 0;
+  var saltPct = parseFloat(sEl.value) / 100 || 0;
+  var sugarPct = parseFloat(gEl.value) / 100 || 0;
+
+  // Validation
+  validate(twEl, tw >= 100 && tw <= 5000);
+  validate(lEl, L > 0 && L < tw && L <= tw * 0.5);
+  validate(pEl, P >= 5 && P <= 20);
+  validate(sEl, saltPct >= 0 && saltPct <= 0.05);
+  validate(gEl, sugarPct >= 0 && sugarPct <= 0.10);
 
   // Levain breakdown (100% hydration)
   var FL = L / 2;
@@ -118,8 +145,9 @@ function calculate() {
   document.getElementById('out-water').textContent   = Wadd.toFixed(1) + ' g';
   document.getElementById('out-salt').textContent    = salt.toFixed(1) + ' g';
   document.getElementById('out-sugar').textContent   = sugar.toFixed(1) + ' g';
+  document.getElementById('out-levain').textContent   = L.toFixed(0) + ' g';
   document.getElementById('out-hydration').textContent = (H * 100).toFixed(1) + ' %';
-  document.getElementById('out-totalflour').textContent = Ftotal.toFixed(1) + ' g';
+  document.getElementById('out-totalweight').textContent = tw.toFixed(0) + ' g';
 
   // Baking time estimates (dutch oven, convection)
   var lidOn  = 30 * Math.pow(tw / 1400, 2/3);
