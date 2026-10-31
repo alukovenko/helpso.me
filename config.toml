@@ -1,5 +1,5 @@
 baseurl = "http://helpso.me/"
-languageCode = "en-us"
+locale = "en-us"
 title = "helpsome place"
 theme = "angels-ladder"
 # copyright = "yes"
